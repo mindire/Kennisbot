@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Management Pitch — Subvention Academy (Route B Concept Pilot)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @media print {
+      .no-print { display: none !important; }
+      body { background: transparent !important; }
+      #deck-viewport { overflow: visible !important; }
+      .pitch-slide {
+        display: block !important;
+        page-break-after: always;
+        break-after: page;
+        margin-bottom: 16px;
+        border: 1px solid currentColor;
+      }
+      .pitch-slide:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+  </style>
+  <style id="standalone-theme">
+    :root {
+      --background: #f8fafc;
+      --sidebar: #f1f5f9;
+      --card: #ffffff;
+      --card-border: #e2e8f0;
+      --content: #f8fafc;
+      --border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --placeholder: #94a3b8;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #e2e8f0;
+      --secondary-foreground: #0f172a;
+      --success: #15803d;
+      --warning: #b45309;
+      --error: #b91c1c;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0b1120;
+        --sidebar: #0f172a;
+        --card: #111c33;
+        --card-border: #1e293b;
+        --content: #0f172a;
+        --border: #1e293b;
+        --foreground: #f1f5f9;
+        --muted-foreground: #94a3b8;
+        --placeholder: #64748b;
+        --primary: #3b82f6;
+        --primary-foreground: #ffffff;
+        --secondary: #1e293b;
+        --secondary-foreground: #f1f5f9;
+        --success: #22c55e;
+        --warning: #f59e0b;
+        --error: #f87171;
+      }
+    }
+    body {
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="min-w-0 max-w-6xl mx-auto px-3 sm:px-6 py-4 space-y-4">
+
+    <!-- Top Navigation Bar -->
+    <header class="no-print bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="min-w-0">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">MT-Voorstel</span>
+          <span class="text-xs font-mono text-[var(--muted-foreground)]" id="slide-counter">Slide 1 / 10</span>
+        </div>
+        <h1 id="header-slide-title" class="text-base sm:text-lg font-bold text-[var(--foreground)] truncate mt-1">Subvention Academy — AI-Video Context Learning in Microsoft Teams</h1>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <button id="btn-prev" onclick="prevSlide()" class="px-3 py-1.5 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] text-xs font-medium cursor-pointer disabled:opacity-40">
+          ← Vorige
+        </button>
+        <button id="btn-next" onclick="nextSlide()" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer disabled:opacity-40">
+          Volgende →
+        </button>
+        <button id="btn-notes" onclick="toggleNotes()" class="px-3 py-1.5 rounded-lg bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)] text-xs font-medium cursor-pointer">
+          Spreeknotities
+        </button>
+        <button onclick="window.print()" class="px-3 py-1.5 rounded-lg bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)] text-xs font-medium cursor-pointer">
+          Print / PDF
+        </button>
+      </div>
+    </header>
+
+    <!-- Slide Pill Strip -->
+    <nav aria-label="Slidenavigatie" class="no-print flex items-center gap-1.5 overflow-x-auto pb-1">
+      <div id="slide-pills" class="flex items-center gap-1.5 whitespace-nowrap"></div>
+    </nav>
+
+    <!-- Main Deck Viewport -->
+    <main id="deck-viewport" class="min-w-0 space-y-4">
+
+      <!-- SLIDE 1: Titel & Kernboodschap -->
+      <section id="slide-0" class="pitch-slide bg-[var(--card)] border border-[var(--card-border)] rounded-2xl p-5 sm:p-8 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
+          <span class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">01 · Executive Samenvatting</span>
+          <span class="text-xs text-[var(--muted-foreground)]">Route B · Microsoft 365 + Azure West Europe</span>
+        </div>
+
+        <div class="space-y-3 max-w-4xl">
+          <h2 class="text-2xl sm:text-4xl font-bold text-[var(--foreground)] leading-tight">
+            Subvention Academy: van 150 pagina's wettekst naar 3-minuten AI-video Context Learning in Teams
+          </h2>
+          <p class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
+            Een interne AI-videoleeromgeving verankerd in onze bestaande Microsoft 365-omgeving (SharePoint, Entra ID, Teams), met vaste virtuele trainer <strong class="text-[var(--foreground)]">Eva</strong>, 4-ogen vakcontrole en direct klaar voor een <strong class="text-[var(--foreground)]">2-weekse Concept Pilot</strong> over alle 9 kernregelingen.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2">
+          <div class="p-4 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1">
+            <div class="text-xs text-[var(--muted-foreground)]">Pilot-reikwijdte 2026</div>
+            <div class="text-2xl font-bold text-[var(--primary)]">9 regelingen</div>
+            <div class="text-xs text-[var(--foreground)]">140 micro-modules (2× verdiept · 840 scènes)</div>
+          </div>
+          <div class="p-4 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1">
+            <div class="text-xs text-[var(--muted-foreground)]">Virtuele Trainer Eva</div>
+            <div class="text-2xl font-bold text-[var(--success)]">€0 licentie</div>
+            <div class="text-xs text-[var(--foreground)]">Geen portretrecht- of uitdienstrisico</div>
+          </div>
+          <div class="p-4 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1">
+            <div class="text-xs text-[var(--muted-foreground)]">Jaarlijkse 2027-update</div>
+            <div class="text-2xl font-bold text-[var(--foreground)]">&lt; €30</div>
+            <div class="text-xs text-[var(--foreground)]">Alleen gewijzigde scènes her-renderen</div>
+          </div>
+          <div class="p-4 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1">
+            <div class="text-xs text-[var(--muted-foreground)]">Doel Concept Pilot</div>
+            <div class="text-2xl font-bold text-[var(--primary)]">2 weken</div>
+            <div class="text-xs text-[var(--foreground)]">10–15 collega's over alle 6 teams</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: Uitdaging & Urgentie -->
+      <section id="slide-1" class="pitch-slide hidden bg-[var(--card)] border border-[var(--card-border)] rounded-2xl p-5 sm:p-8 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
+          <span class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">02 · Probleem & Urgentie</span>
+          <span class="text-xs text-[var(--muted-foreground)]">Waarom huidige PDF-handleidingen niet schalen</span>
+        </div>
+
+        <h2 class="text-xl sm:text-2xl font-bold text-[var(--foreground)]">
+          Kennislekkage en fatale termijnfouten kosten meer dan een leerplatform
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-3">
+            <h3 class="text-sm font-semibold text-[var(--foreground)]">Knelpunten in de dagelijkse praktijk</h3>
+            <ul class="space-y-2 text-xs sm:text-sm text-[var(--foreground)]">
+              <li><strong>• Onleesbare omvang:</strong> Alleen de Energielijst 2026 telt 150+ pagina's over categorieën A t/m G — naast Milieulijst, WBSO, VEKI, DEI+, MIT, ISDE en DUMAVA.</li>
+              <li><strong>• Jaarlijkse december-schok:</strong> Elk jaar wijzigen codes, plafonds (zoals WBSO 1e schijf €391.020 → €401.187 in 2027) en vervallen technieken (27 schrappingen in MIA 2026).</li>
+              <li><strong>• Trage onboarding:</strong> Nieuwe adviseurs en backoffice bouwen traag overzicht op over sectoren en samenloopregels heen.</li>
+            </ul>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-3">
+            <h3 class="text-sm font-semibold text-[var(--error)]">Voorbeelden van dure #1 valkuilen (direct voorkomen)</h3>
+            <ul class="space-y-2 text-xs sm:text-sm text-[var(--foreground)]">
+              <li><strong>• EIA / MIA\Vamil:</strong> Te laat melden (&gt;3 maanden na bestel-/opdrachtdatum) is fataal zonder coulance.</li>
+              <li><strong>• EIA 210000:</strong> Investeren vóór het EP-U MWA-advies sluit het volledige gebouwproject uit.</li>
+              <li><strong>• ISDE Zakelijk:</strong> Al tekenen vóór aanvraag (zoals bij particulieren mag) betekent 100% afwijzing.</li>
+              <li><strong>• WBSO &amp; VEKI:</strong> 20 dec deadline gemist, slordige 10-werkdagen S&amp;O-uren, of verplichte EML-maatregel opvoeren in VEKI.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: De Oplossing — Context Learning + Eva -->
+      <section id="slide-2" class="pitch-slide hidden bg-[var(--card)] border border-[var(--card-border)] rounded-2xl p-5 sm:p-8 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
+          <span class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">03 · De Oplossing: Context Learning</span>
+          <span class="text-xs text-[var(--muted-foreground)]">Niet alleen regels stampen, maar herkennen in het klantgesprek</span>
+        </div>
+
+        <h2 class="text-xl sm:text-2xl font-bold text-[var(--foreground)]">
+          Vaste 6-delige leerstructuur per module rond virtuele trainer Eva
+        </h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs sm:text-sm">
+          <div class="p-4 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1.5">
+            <div class="font-semibold text-[var(--primary)]">1. Video + 6 Synchrone Scènes (6–8 min)</div>
+            <p class="text-[var(--muted-foreground)]">Eva legt kernregels visueel uit (~430 woorden/module) met Nederlandse stem en 56 uitspraakregels uit het SSML-lexicon.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1.5">
+            <div class="font-semibold text-[var(--primary)]">2. Beleidsdoel &amp; Waarom</div>
+            <p class="text-[var(--muted-foreground)]">De achterliggende logica (bv. waarom DUMAVA er is voor niet-Vpb-plichtigen of ISDE voor lage winst).</p>
+          </div>
+          <div class="p-4 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1.5">
+            <div class="font-semibold text-[var(--primary)]">3. 6 Signalen in het Klantgesprek</div>
+            <p class="text-[var(--muted-foreground)]">Concrete citaten van klanten (&ldquo;we hebben een prototype&rdquo;, &ldquo;we bouwen een kas&rdquo;) direct gekoppeld aan de juiste regeling.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1.5">
+            <div class="font-semibold text-[var(--success)]">4. 2 NL-Praktijk Rekenvoorbeelden</div>
+            <p class="text-[var(--muted-foreground)]">Twee doorgerekende cases per module (van €20.000 MIT-studie tot €366.000 DUMAVA of ~€49.900 EIA netto voordeel).</p>
+          </div>
+          <div class="p-4 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1.5">
+            <div class="font-semibold text-[var(--error)]">5. Top 3 Valkuilen + Herstelroute</div>
+            <p class="text-[var(--muted-foreground)]">Gerangschikte risico's voor termijnen, volgordefouten en herstelmogelijkheden inclusief 4-stappen adviesproces.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1.5">
+            <div class="font-semibold text-[var(--foreground)]">6. 6 Casusvragen, 8 Spiekbrieven &amp; RAG</div>
+            <p class="text-[var(--muted-foreground)]">6 praktijkvragen per module (840 totaal), 8 spiekbriefkaarten en brongebonden AI-vraagbaak over alle 140 modules.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: Pilot-reikwijdte 9 Regelingen -->
+      <section id="slide-3" class="pitch-slide hidden bg-[var(--card)] border border-[var(--card-border)] rounded-2xl p-5 sm:p-8 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
+          <span class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">04 · Inhoudelijke Reikwijdte (2026)</span>
+          <span class="text-xs text-[var(--muted-foreground)]">9 Regelingen · 140 Modules · 3 Vakdomeinen</span>
+        </div>
+
+        <h2 class="text-xl sm:text-2xl font-bold text-[var(--foreground)]">
+          Volledige dekking voor alle 6 Subvention-teams in één pilotomgeving
+        </h2>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs sm:text-sm">
+          <div class="p-4 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-2.5">
+            <div class="font-semibold text-[var(--primary)] border-b border-[var(--border)] pb-1.5">Domein Fiscaal (M1–M66 · 66 modules)</div>
+            <ul class="space-y-1.5 text-[var(--foreground)]">
+              <li><strong>• EIA 2026 (M1–M30):</strong> 40% aftrek, €460 mln, samentelbepaling VOF, `[W]`-codes, `210000`, Cat. B (kassen/datacenters), `251118`/`260101`, RVO-portaal &amp; audit.</li>
+              <li><strong>• MIA\Vamil 2026 (M31–M48):</strong> 27/36/45% MIA + 75% Vamil, &gt;14% netto voordeel, 27 vervallen technieken 2026, BREEAM/MDV.</li>
+              <li><strong>• WBSO 2026 (M49–M66):</strong> 36% (starters 50%) tot €391.020, 20 dec grens, 10-werkdagen S&amp;O-audit, 9% Innovatiebox.</li>
+            </ul>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-2.5">
+            <div class="font-semibold text-[var(--primary)] border-b border-[var(--border)] pb-1.5">Domein Innovatie &amp; Industrie (M67–M116 · 50 modules)</div>
+            <ul class="space-y-1.5 text-[var(--foreground)]">
+              <li><strong>• VEKI 2026 (M67–M80):</strong> €123,2 mln, bewezen CO₂-techniek met TVT &gt; 5 jaar, 30–50% + mkb-opslag, geen EML, 5 RVO-modellen.</li>
+              <li><strong>• DEI+ 2026 (M81–M94):</strong> Pilots/demo's TRL 6–8 (25–80% steun); CE-ronde uitgeput → voorsorteren op 2027.</li>
+              <li><strong>• MIT Haalbaarheid (M95–M104):</strong> Individueel mkb, 40% tot €20k, ≥60% studie, dag-1 race in april.</li>
+              <li><strong>• MIT R&amp;D (M105–M116):</strong> Consortium ≥2 mkb'ers, 35% tender (€50k–€350k) + AI-tender + WBSO.</li>
+            </ul>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-2.5">
+            <div class="font-semibold text-[var(--primary)] border-b border-[var(--border)] pb-1.5">Domein Vastgoed &amp; Energie (M117–M140 · 24 modules)</div>
+            <ul class="space-y-1.5 text-[var(--foreground)]">
+              <li><strong>• ISDE Zakelijk 2026 (M117–M128):</strong> Warmtepompen, zonneboilers, wind (≤15m ashoogte, €5 mln windbudget); <strong>altijd aanvragen vóór koopovereenkomst</strong>; nooit naast EIA.</li>
+              <li><strong>• DUMAVA 2026 (M129–M140):</strong> Maatschappelijk vastgoed (€405 mln), los vanaf €2.500 (20%), integraal 30–40%, stapelbaar tot 100% met niet-Rijkssubsidies, 70% voorschot jan '27.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: Microsoft 365 & Azure Architectuur (Route B) -->
+      <section id="slide-4" class="pitch-slide hidden bg-[var(--card)] border border-[var(--card-border)] rounded-2xl p-5 sm:p-8 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
+          <span class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">05 · Technische Architectuur (Route B)</span>
+          <span class="text-xs text-[var(--muted-foreground)]">Geen losstaand eiland — native in Microsoft 365 &amp; Azure West Europe</span>
+        </div>
+
+        <h2 class="text-xl sm:text-2xl font-bold text-[var(--foreground)]">
+          Vier schakels: van SharePoint-PDF tot Microsoft Teams Tab
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs sm:text-sm">
+          <div class="p-4 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-2">
+            <div class="font-mono text-xs text-[var(--primary)]">SCHAKEL 1</div>
+            <div class="font-bold text-[var(--foreground)]">SharePoint (Single Source)</div>
+            <p class="text-[var(--muted-foreground)]">RVO-brochures en Staatscourant-PDF's in één bibliotheek. Graph API detecteert automatisch jaarlijkse versiewijzigingen.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-2">
+            <div class="font-mono text-xs text-[var(--primary)]">SCHAKEL 2</div>
+            <div class="font-bold text-[var(--foreground)]">Azure AI Pipeline (EU)</div>
+            <p class="text-[var(--muted-foreground)]">Azure OpenAI (Zero Data Retention) maakt script, Contextkaart en 6 casusvragen; Azure Speech `F0` maakt gratis audio-preview.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-2">
+            <div class="font-mono text-xs text-[var(--primary)]">SCHAKEL 3</div>
+            <div class="font-bold text-[var(--foreground)]">VideoRenderAdapter</div>
+            <p class="text-[var(--muted-foreground)]">Azure Speech Standard Avatar (primair, West Europe) of HeyGen Stock API + automatische slide-compositie en `.vtt`-ondertitels.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-2">
+            <div class="font-mono text-xs text-[var(--success)]">SCHAKEL 4</div>
+            <div class="font-bold text-[var(--foreground)]">Entra ID &amp; Teams Tab</div>
+            <p class="text-[var(--muted-foreground)]">Silent SSO via Entra ID, direct vastgepind in Teams + automatische Adaptive Cards voor review en team-notificaties.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: Governance, 4-Ogen Kwaliteit & EU AI Act -->
+      <section id="slide-5" class="pitch-slide hidden bg-[var(--card)] border border-[var(--card-border)] rounded-2xl p-5 sm:p-8 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
+          <span class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">06 · Kwaliteit, AVG &amp; EU AI Act</span>
+          <span class="text-xs text-[var(--muted-foreground)]">100% menselijke eindcontrole voordat een video wordt gerenderd</span>
+        </div>
+
+        <h2 class="text-xl sm:text-2xl font-bold text-[var(--foreground)]">
+          Governance afgedwongen in de code — nul juridische verrassingen
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+          <div class="p-4 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-2.5">
+            <h3 class="text-sm font-semibold text-[var(--foreground)]">4-Ogen Statusmachine &amp; Kostendrempel</h3>
+            <p class="text-[var(--muted-foreground)]">Geen enkele video kan technisch naar de Avatar-API vóórdat de status <code class="font-mono text-[var(--foreground)]">Approved_Locked</code> is bereikt:</p>
+            <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)] font-mono text-xs text-[var(--foreground)]">
+              Draft_AI → In_Review → Audio_Preview (gratis) → Approved_Locked → Rendering → Published
+            </div>
+            <p class="text-[var(--muted-foreground)]">Reviewers beluisteren eerst gratis de Nederlandse audio-draft (`F0`: 500k tekens/mnd) en fiatteren daarna één keer voor videorendering.</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-2.5">
+            <h3 class="text-sm font-semibold text-[var(--foreground)]">AVG, Zero PII &amp; EU AI Act (art. 50)</h3>
+            <ul class="space-y-1.5 text-[var(--foreground)]">
+              <li><strong>✓ EU-dataresidency:</strong> Alle opslag, PostgreSQL, OpenAI-aanroepen en Entra ID-logins blijven in Azure West Europe.</li>
+              <li><strong>✓ Zero PII-beleid:</strong> Alleen openbare RVO/Staatscourant-teksten en geanonimiseerde praktijkcasussen — nooit klantdata.</li>
+              <li><strong>✓ Geen portretrecht-risico:</strong> Standaard virtuele trainer (geen biometrie of portretcontracten van collega's).</li>
+              <li><strong>✓ EU AI Act art. 50 (van kracht sinds 2 aug 2026):</strong> Elke video toont zichtbaar AI-presentator, naam senior reviewer en peildatum.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: Business Case & Interactieve ROI-Calculator -->
+      <section id="slide-6" class="pitch-slide hidden bg-[var(--card)] border border-[var(--card-border)] rounded-2xl p-5 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
+          <span class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">07 · Business Case &amp; Live ROI-Calculator</span>
+          <span class="text-xs text-[var(--muted-foreground)]">Gebaseerd op goedgekeurde Route B kostenraming</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+          <!-- Left: Approved Cost Table -->
+          <div class="lg:col-span-5 p-4 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-3 text-xs">
+            <h3 class="text-sm font-semibold text-[var(--foreground)]">Kostenraming Route B (Azure / M365)</h3>
+            <div class="space-y-2 text-[var(--foreground)]">
+              <div class="flex justify-between border-b border-[var(--border)] pb-1">
+                <span>Concept Pilot (huidig HTML-prototype)</span>
+                <strong class="text-[var(--success)]">€0 extra</strong>
+              </div>
+              <div class="flex justify-between border-b border-[var(--border)] pb-1">
+                <span>MVP-bouw eenmalig (extern / 4–5 wkn intern)</span>
+                <strong>€15k – €30k</strong>
+              </div>
+              <div class="flex justify-between border-b border-[var(--border)] pb-1">
+                <span>Pilot infra + render (maand 1–2)</span>
+                <strong>~€150 – €250 / mnd</strong>
+              </div>
+              <div class="flex justify-between border-b border-[var(--border)] pb-1">
+                <span>Structureel na uitrol (Azure + OpenAI + Render)</span>
+                <strong>~€180 – €410 / mnd</strong>
+              </div>
+              <div class="flex justify-between">
+                <span>Microsoft 365 / Teams / Entra ID / SharePoint</span>
+                <strong class="text-[var(--success)]">€0 extra</strong>
+              </div>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Jaarlijkse december-update (bijv. 2027-wijzigingen) kost minder dan <strong>€30 aan rendercredits</strong> en ±1,5 uur reviewtijd.
+            </p>
+          </div>
+
+          <!-- Right: Interactive Sliders -->
+          <div class="lg:col-span-7 p-4 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-4">
+            <h3 class="text-sm font-semibold text-[var(--foreground)]">Interactieve ROI-berekening voor Subvention (pas aannames aan)</h3>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+              <label class="space-y-1.5 block">
+                <div class="flex justify-between text-[var(--muted-foreground)]">
+                  <span>Aantal adviseurs</span>
+                  <strong id="roi-advisors-val" class="font-mono text-[var(--foreground)]">35</strong>
+                </div>
+                <input id="roi-advisors" type="range" min="10" max="100" step="5" value="35" oninput="updateRoiCalculator()" class="w-full accent-[var(--primary)] cursor-pointer" />
+              </label>
+
+              <label class="space-y-1.5 block">
+                <div class="flex justify-between text-[var(--muted-foreground)]">
+                  <span>Bespaard uren/jr/pers.</span>
+                  <strong id="roi-hours-val" class="font-mono text-[var(--foreground)]">10 uur</strong>
+                </div>
+                <input id="roi-hours" type="range" min="4" max="24" step="1" value="10" oninput="updateRoiCalculator()" class="w-full accent-[var(--primary)] cursor-pointer" />
+              </label>
+
+              <label class="space-y-1.5 block">
+                <div class="flex justify-between text-[var(--muted-foreground)]">
+                  <span>Intern uurtarief (€)</span>
+                  <strong id="roi-rate-val" class="font-mono text-[var(--foreground)]">€95</strong>
+                </div>
+                <input id="roi-rate" type="range" min="60" max="150" step="5" value="95" oninput="updateRoiCalculator()" class="w-full accent-[var(--primary)] cursor-pointer" />
+              </label>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+              <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+                <div class="text-xs text-[var(--muted-foreground)]">Bruto waardebesparing / jaar</div>
+                <div id="roi-gross" class="text-xl font-bold text-[var(--primary)]">€33.250</div>
+                <div id="roi-total-hours" class="text-xs text-[var(--muted-foreground)]">350 adviesuren / jaar</div>
+              </div>
+              <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+                <div class="text-xs text-[var(--muted-foreground)]">Netto / jr (na ~€3.600 run)</div>
+                <div id="roi-net" class="text-xl font-bold text-[var(--success)]">€29.650</div>
+                <div class="text-xs text-[var(--muted-foreground)]">Excl. voorkomen faalkosten</div>
+              </div>
+              <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+                <div class="text-xs text-[var(--muted-foreground)]">Terugverdientijd MVP (€22,5k)</div>
+                <div id="roi-payback" class="text-xl font-bold text-[var(--foreground)]">9,1 mnd</div>
+                <div class="text-xs text-[var(--muted-foreground)]">Sneller bij externe/eigen bouw</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: De 2-Weken Concept Pilot -->
+      <section id="slide-7" class="pitch-slide hidden bg-[var(--card)] border border-[var(--card-border)] rounded-2xl p-5 sm:p-8 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
+          <span class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">08 · Concept Pilot Aanpak (2 Weken)</span>
+          <span class="text-xs text-[var(--muted-foreground)]">Eerst bewijzen op het prototype, pas daarna Azure-budget besteden</span>
+        </div>
+
+        <h2 class="text-xl sm:text-2xl font-bold text-[var(--foreground)]">
+          Drie concrete stappen naar hard pilotbewijs in 10 werkdagen
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+          <div class="p-4 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-2">
+            <div class="px-2.5 py-0.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold w-fit">Stap 1 · Voorbereiding</div>
+            <h3 class="text-sm font-bold text-[var(--foreground)]">4-Ogen Vakreview &amp; Setup</h3>
+            <p class="text-[var(--muted-foreground)]">3 senior adviseurs (Fiscaal, Innovatie, Vastgoed) tekenen de 14 pilot-startmodules van de 140-module checklist af (~25 min p.p.). Het prototype staat in SharePoint voor Edge/Chrome.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-2">
+            <div class="px-2.5 py-0.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold w-fit">Stap 2 · Uitvoering (W1–W2)</div>
+            <h3 class="text-sm font-bold text-[var(--foreground)]">10–15 Collega's · 3 Modules elk</h3>
+            <p class="text-[var(--muted-foreground)]">Mix van juniors en seniors uit Vastgoed, Wonen, Industrie, Agrarisch, IT en Secretariaat volgt 3 team-specifieke modules (~35–45 min totaal over 2 weken).</p>
+          </div>
+          <div class="p-4 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-2">
+            <div class="px-2.5 py-0.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold w-fit">Stap 3 · Evaluatie (Dag 9–10)</div>
+            <h3 class="text-sm font-bold text-[var(--foreground)]">Excel CSV + 30-min Retro</h3>
+            <p class="text-[var(--muted-foreground)]">Deelnemers leveren met 1 klik hun `;`-CSV-rapport in. De Pilot-eigenaar voegt alles samen in Excel en legt de scorecard naast de Go/No-Go normen.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: Go/No-Go Criteria (Kirkpatrick L1 & L2) -->
+      <section id="slide-8" class="pitch-slide hidden bg-[var(--card)] border border-[var(--card-border)] rounded-2xl p-5 sm:p-8 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
+          <span class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">09 · Meetbare Go/No-Go Criteria</span>
+          <span class="text-xs text-[var(--muted-foreground)]">Nederlandse L&amp;D Best Practice (Kirkpatrick Level 1 &amp; Level 2)</span>
+        </div>
+
+        <h2 class="text-xl sm:text-2xl font-bold text-[var(--foreground)]">
+          Vijf harde eisen voor vrijgave van het Route B MVP-budget
+        </h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
+          <div class="p-4 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1.5">
+            <div class="text-[var(--muted-foreground)]">1. Adoptie</div>
+            <div class="text-2xl font-bold text-[var(--primary)]">≥ 85%</div>
+            <p class="text-[var(--foreground)]">van pilotgroep rondt minimaal 3 modules af binnen 2 weken.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1.5">
+            <div class="text-[var(--muted-foreground)]">2. Kennisretentie (L2)</div>
+            <div class="text-2xl font-bold text-[var(--success)]">≥ 85%</div>
+            <p class="text-[var(--foreground)]">gemiddelde score op de 6 praktijk-casusvragen per module.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1.5">
+            <div class="text-[var(--muted-foreground)]">3. Waardering (L1)</div>
+            <div class="text-2xl font-bold text-[var(--foreground)]">≥ 4,0 / 5 ★</div>
+            <p class="text-[var(--foreground)]">gemiddelde micro-feedbackscore op leerervaring &amp; Eva.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1.5">
+            <div class="text-[var(--muted-foreground)]">4. Tijdswinst</div>
+            <div class="text-2xl font-bold text-[var(--primary)]">≥ 50%</div>
+            <p class="text-[var(--foreground)]">sneller overzicht op kernregels en valkuilen dan via RVO-PDF.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-1.5">
+            <div class="text-[var(--muted-foreground)]">5. Accuraatheid</div>
+            <div class="text-2xl font-bold text-[var(--success)]">0 fouten</div>
+            <p class="text-[var(--foreground)]">onopgeloste inhoudsfouten + volledige EU AI Act art. 50 labels.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: Besluitvoorstel voor MT -->
+      <section id="slide-9" class="pitch-slide hidden bg-[var(--card)] border border-[var(--card-border)] rounded-2xl p-5 sm:p-8 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
+          <span class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">10 · Gevraagd Besluit aan MT / Directie</span>
+          <span class="text-xs text-[var(--muted-foreground)]">Direct uitvoerbaar zonder extern ontwikkelbudget in fase 1</span>
+        </div>
+
+        <h2 class="text-xl sm:text-2xl font-bold text-[var(--foreground)]">
+          Drie beslissingen vandaag om volgende week te starten
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+          <div class="p-4 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-2">
+            <div class="text-lg font-bold text-[var(--primary)]">Besluit 1 · Review-mandaat</div>
+            <p class="text-[var(--foreground)]">Wijs <strong>3 senior adviseurs</strong> aan (1× Fiscaal, 1× Innovatie/Industrie, 1× Vastgoed/Energie) voor ~25 min 4-ogen controle op basis van de checklist.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-2">
+            <div class="text-lg font-bold text-[var(--primary)]">Besluit 2 · Pilotgroep (10–15)</div>
+            <p class="text-[var(--foreground)]">Selecteer <strong>2–3 collega's per sectorteam</strong> + 2 collega's Secretariaat/Backoffice en gun hen ~15–20 min/week over 2 weken.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-2">
+            <div class="text-lg font-bold text-[var(--success)]">Besluit 3 · Go/No-Go Moment</div>
+            <p class="text-[var(--foreground)]">Plan nu al een <strong>15-minuten MT-besluitmoment op Dag 10</strong> om op basis van de pilotcijfers over de Route B Azure/Teams-bouw te beslissen.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Presenter Notes Drawer -->
+    <aside id="presenter-notes-drawer" class="no-print hidden bg-[var(--sidebar)] border border-[var(--border)] rounded-xl p-4 space-y-1.5 text-xs sm:text-sm">
+      <div class="flex items-center justify-between">
+        <span class="font-semibold text-[var(--primary)]">Spreeknotities voor presentator</span>
+        <span class="text-xs text-[var(--muted-foreground)]">Sneltoetsen: ← / → / Spatie · Print voor PDF</span>
+      </div>
+      <p id="presenter-notes-text" class="text-[var(--foreground)] leading-relaxed"></p>
+    </aside>
+
+  </div>
+
+  <script>
+    const SLIDE_META = [
+      {
+        short: '01 Titel',
+        title: 'Subvention Academy — AI-Video Context Learning in Microsoft Teams',
+        notes: 'Open krachtig: medewerkers willen geen 150 pagina\'s RVO-brochure lezen vóór een klantgesprek. Benadruk dat het klikbare Concept Pilot-prototype al af is voor alle 9 kernregelingen en zonder extra softwarelicenties getest kan worden.'
+      },
+      {
+        short: '02 Urgentie',
+        title: 'Probleem & Urgentie — Waarom PDF\'s niet schalen',
+        notes: 'Benoem twee herkenbare voorbeelden uit de eigen praktijk: te laat melden bij EIA/MIA (fatale 3-maanden grens) en zakelijke ISDE vóór koopovereenkomst tekenen. Eén voorkomen claim of afwijzing verdient het hele platform terug.'
+      },
+      {
+        short: '03 Oplossing',
+        title: 'Context Learning + Virtuele Trainer Eva',
+        notes: 'Leg uit waarom we bewust kiezen voor Context Learning in plaats van pure wetstekst: elke module geeft klantsignalen, een doorgerekend NL-voorbeeld en de #1 valkuil, zodat ook juniors direct het juiste gesprek voeren.'
+      },
+      {
+        short: '04 9 Regelingen',
+        title: 'Pilot-reikwijdte — 9 Regelingen (14 Modules) over 3 Domeinen',
+        notes: 'Laat zien dat elk sectorteam (Vastgoed, Wonen, Industrie, Agrarisch, IT en Secretariaat) direct herkenbare modules heeft — van EIA/MIA/WBSO tot VEKI, DEI+, MIT, ISDE en DUMAVA 2026.'
+      },
+      {
+        short: '05 Architectuur',
+        title: 'Route B Architectuur — SharePoint, Azure EU & Microsoft Teams',
+        notes: 'Neem IT-zorgen direct weg: geen losstaand nieuw SaaS-eiland. SharePoint blijft bron van waarheid, Entra ID regelt silent SSO en collega\'s kijken gewoon vanuit Microsoft Teams.'
+      },
+      {
+        short: '06 Governance',
+        title: '4-Ogen Kwaliteit, AVG & EU AI Act art. 50',
+        notes: 'Onderstreep dat AI nooit ongecontroleerd publiceert: de statusmachine blokkeert videorendering totdat een senior adviseur Approved_Locked geeft. Bovendien geen portretrechten omdat Eva een standaard virtuele trainer is.'
+      },
+      {
+        short: '07 Business Case',
+        title: 'Business Case & Live ROI-Calculator',
+        notes: 'Speel live met de 3 schuifregelaars tijdens de MT-bespreking. Zelfs bij een bescheiden besparing van 8–10 uur per adviseur per jaar (sneller inwerken + minder opzoekwerk + snellere dec-update) is de MVP binnen een jaar terugverdiend.'
+      },
+      {
+        short: '08 Pilot-aanpak',
+        title: 'De 2-Weken Concept Pilot — Eerst bewijzen, dan bouwen',
+        notes: 'Het grote voordeel van deze aanpak: tijdens de 2-weekse Concept Pilot maken we €0 Azure-ontwikkelkosten. We valideren eerst bij 10–15 collega\'s op het werkende HTML-prototype.'
+      },
+      {
+        short: '09 Go/No-Go',
+        title: 'Harde Go/No-Go Normen (Kirkpatrick Level 1 & 2)',
+        notes: 'Spreek vóóraf af wanneer de pilot geslaagd is: ≥85% deelname, ≥85% quizscore, ≥4,0/5 sterren, ≥50% tijdswinst en 0 inhoudsfouten. De Excel-export uit het prototype levert die cijfers direct aan.'
+      },
+      {
+        short: '10 Besluit',
+        title: 'Besluitvoorstel MT — Drie concrete stappen vandaag',
+        notes: 'Sluit af met drie heldere acties: (1) drie senior reviewers aanwijzen voor 25 minuten check, (2) de 10–15 pilotdeelnemers benoemen en (3) alvast een 15-minuten MT-evaluatiemoment over twee weken inplannen.'
+      }
+    ];
+
+    let activeSlide = 0;
+    let notesVisible = false;
+
+    function formatEuro(n) {
+      return '€' + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    }
+
+    function renderSlidePills() {
+      const container = document.getElementById('slide-pills');
+      if (!container) return;
+      container.innerHTML = SLIDE_META.map((s, idx) => {
+        const active = idx === activeSlide;
+        const cls = active
+          ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] font-semibold'
+          : 'bg-[var(--card)] text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)]';
+        return `<button onclick="goToSlide(${idx})" class="px-2.5 py-1 rounded-lg border text-xs cursor-pointer transition ${cls}">${s.short}</button>`;
+      }).join('');
+    }
+
+    function goToSlide(idx) {
+      if (idx < 0 || idx >= SLIDE_META.length) return;
+      activeSlide = idx;
+
+      for (let i = 0; i < SLIDE_META.length; i++) {
+        const el = document.getElementById('slide-' + i);
+        if (!el) continue;
+        if (i === activeSlide) {
+          el.classList.remove('hidden');
+        } else {
+          el.classList.add('hidden');
+        }
+      }
+
+      const meta = SLIDE_META[activeSlide];
+      const counter = document.getElementById('slide-counter');
+      const headerTitle = document.getElementById('header-slide-title');
+      const notesText = document.getElementById('presenter-notes-text');
+      const prevBtn = document.getElementById('btn-prev');
+      const nextBtn = document.getElementById('btn-next');
+
+      if (counter) counter.textContent = `Slide ${activeSlide + 1} / ${SLIDE_META.length}`;
+      if (headerTitle) headerTitle.textContent = meta.title;
+      if (notesText) notesText.textContent = meta.notes;
+      if (prevBtn) prevBtn.disabled = activeSlide === 0;
+      if (nextBtn) nextBtn.disabled = activeSlide === SLIDE_META.length - 1;
+
+      renderSlidePills();
+    }
+
+    function nextSlide() {
+      if (activeSlide < SLIDE_META.length - 1) goToSlide(activeSlide + 1);
+    }
+
+    function prevSlide() {
+      if (activeSlide > 0) goToSlide(activeSlide - 1);
+    }
+
+    function toggleNotes() {
+      notesVisible = !notesVisible;
+      const drawer = document.getElementById('presenter-notes-drawer');
+      const btn = document.getElementById('btn-notes');
+      if (drawer) {
+        if (notesVisible) drawer.classList.remove('hidden');
+        else drawer.classList.add('hidden');
+      }
+      if (btn) {
+        btn.textContent = notesVisible ? 'Verberg notities' : 'Spreeknotities';
+      }
+    }
+
+    function updateRoiCalculator() {
+      const advisorsEl = document.getElementById('roi-advisors');
+      const hoursEl = document.getElementById('roi-hours');
+      const rateEl = document.getElementById('roi-rate');
+
+      const advisors = Number(advisorsEl ? advisorsEl.value : 35) || 35;
+      const hours = Number(hoursEl ? hoursEl.value : 10) || 10;
+      const rate = Number(rateEl ? rateEl.value : 95) || 95;
+
+      const totalHours = advisors * hours;
+      const grossSavings = totalHours * rate;
+      const annualRunCost = 3600; // ~€300/mnd middenwaarde van €180–€410/mnd
+      const netSavings = grossSavings - annualRunCost;
+      const mvpMid = 22500; // middenwaarde van €15k–€30k
+
+      const advValEl = document.getElementById('roi-advisors-val');
+      const hrsValEl = document.getElementById('roi-hours-val');
+      const rateValEl = document.getElementById('roi-rate-val');
+      const grossEl = document.getElementById('roi-gross');
+      const totHrsEl = document.getElementById('roi-total-hours');
+      const netEl = document.getElementById('roi-net');
+      const payEl = document.getElementById('roi-payback');
+
+      if (advValEl) advValEl.textContent = String(advisors);
+      if (hrsValEl) hrsValEl.textContent = `${hours} uur`;
+      if (rateValEl) rateValEl.textContent = `€${rate}`;
+      if (grossEl) grossEl.textContent = formatEuro(grossSavings);
+      if (totHrsEl) totHrsEl.textContent = `${totalHours} adviesuren / jaar`;
+      if (netEl) netEl.textContent = formatEuro(netSavings);
+      if (payEl) {
+        if (netSavings <= 0) {
+          payEl.textContent = '> 36 mnd';
+        } else {
+          const months = (mvpMid / (netSavings / 12)).toFixed(1).replace('.', ',');
+          payEl.textContent = `${months} mnd`;
+        }
+      }
+    }
+
+    document.addEventListener('keydown', function (e) {
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+      if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        prevSlide();
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        goToSlide(0);
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        goToSlide(SLIDE_META.length - 1);
+      }
+    });
+
+    goToSlide(0);
+    updateRoiCalculator();
+  </script>
+</body>
+</html>
